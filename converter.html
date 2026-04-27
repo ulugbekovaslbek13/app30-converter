@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Universal Converter | Tool</title>
+    <style>
+        body { background: #1a1a1a; color: #fff; font-family: 'Arial', sans-serif; display: flex; justify-content: center; padding: 50px; }
+        .card { background: #252525; padding: 30px; border-radius: 15px; width: 450px; border: 1px solid #00FF7F; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { color: #00FF7F; text-align: center; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #aaa; font-size: 14px; }
+        input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #1a1a1a; color: #fff; font-size: 16px; box-sizing: border-box; outline: none; }
+        input:focus { border-color: #00FF7F; }
+        .result { background: #00FF7F; color: #000; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; font-size: 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Unit Converter</h2>
+    
+    <div class="input-group">
+        <label>Qiymatni kiriting:</label>
+        <input type="number" id="inputValue" placeholder="0" oninput="convert()">
+    </div>
+
+    <div class="input-group">
+        <label>Nimadan:</label>
+        <select id="fromUnit" onchange="convert()">
+            <option value="m">Metr (m)</option>
+            <option value="km">Kilometr (km)</option>
+            <option value="kg">Kilogramm (kg)</option>
+            <option value="g">Gramm (g)</option>
+            <option value="c">Selsiy (°C)</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Nimaga:</label>
+        <select id="toUnit" onchange="convert()">
+            <option value="km">Kilometr (km)</option>
+            <option value="m">Metr (m)</option>
+            <option value="g">Gramm (g)</option>
+            <option value="kg">Kilogramm (kg)</option>
+            <option value="f">Farengeyt (°F)</option>
+        </select>
+    </div>
+
+    <div class="result" id="outputResult">Natija: 0</div>
+</div>
+
+<script>
+    function convert() {
+        let val = parseFloat(document.getElementById('inputValue').value);
+        let from = document.getElementById('fromUnit').value;
+        let to = document.getElementById('toUnit').value;
+        let result = 0;
+
+        if (isNaN(val)) {
+            document.getElementById('outputResult').innerText = "Natija: 0";
+            return;
+        }
+
+        // Metr <-> Kilometr
+        if (from === "m" && to === "km") result = val / 1000;
+        else if (from === "km" && to === "m") result = val * 1000;
+        
+        // Kilogramm <-> Gramm
+        else if (from === "kg" && to === "g") result = val * 1000;
+        else if (from === "g" && to === "kg") result = val / 1000;
+
+        // Harorat (C -> F)
+        else if (from === "c" && to === "f") result = (val * 9/5) + 32;
+
+        // Agar birliklar bir xil bo'lsa
+        else if (from === to) result = val;
+        else result = "Xato birlik!";
+
+        document.getElementById('outputResult').innerText = "Natija: " + result;
+    }
+</script>
+
+</body>
+</html>
